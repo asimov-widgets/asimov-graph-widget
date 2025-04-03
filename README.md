@@ -1,4 +1,4 @@
-# GraphView Component
+# ASIMOV GraphView Component
 
 The **GraphView** component is a React component for rendering 3D force-directed graphs using [react-three-fiber](https://github.com/pmndrs/react-three-fiber). It supports optional trackball controls, customized lighting, and camera settings. **Note:** This component is not published on npm yet. It is available via GitHub, so you'll need to install the repository directly.
 
@@ -56,3 +56,9 @@ export default App
 | **ambientLightColor**        | `Color`                                | `0xcccccc`                       | The ambient light color. Can be a hex value or named color.                          |
 | **ambientLightIntensity**    | `number`                               | `Math.PI`                        | The brightness factor for the ambient light.                                         |
 | **directionalLightIntensity**| `number`                               | `0.6 * Math.PI`                  | The brightness for the directional light.                                            |
+
+
+## Preview
+
+![Запис екрана 2025-04-03 о 20 00 38](https://github.com/user-attachments/assets/06030b67-2d18-4882-9bf2-fdb5cea5693c)
+
