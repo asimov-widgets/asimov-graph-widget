@@ -7,7 +7,7 @@ The **GraphView** component is a React component for rendering 3D force-directed
 To install via GitHub, run:
 
 ```bash
-npm install git+https://github.com/your_username/asimov-graph-module.git
+npm install git+https://github.com/asimov-widgets/asimov-graph-widget.git
 ```
 
 ## Usage
