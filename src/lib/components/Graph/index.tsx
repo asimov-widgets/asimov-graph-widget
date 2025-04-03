@@ -12,6 +12,7 @@ import { ForceGraphViz } from './ForceGraphViz'
  * @property className                 Additional CSS classes applied at the root container level for style/layout.
  * @property styles                    Inline styles applied to the root container.
  * @property canvasCameraControl       Configuration object for the react-three-fiber camera (position, FOV, etc.).
+ * @property canvasKey                 Unique key applied to the Canvas component.
  * @property enableTrackball           Whether or not to enable the Drei TrackballControls.
  * @property ambientLightColor         The color of the ambient light in the scene (Hex or named color).
  * @property ambientLightIntensity     The brightness factor for the ambient light.
@@ -24,6 +25,7 @@ export interface GraphViewProps {
   className?: string
   styles?: React.CSSProperties
   canvasCameraControl?: CameraProps
+  canvasKey?: string
   enableTrackball?: boolean
   ambientLightColor?: Color
   ambientLightIntensity?: number
@@ -41,6 +43,7 @@ export const GraphView: React.FC<GraphViewProps> = ({
   className = '',
   styles,
   canvasCameraControl = { position: [0, 0, 180], far: 5000 },
+  canvasKey = 'graph-canvas',
   enableTrackball = true,
   ambientLightColor = 0xcccccc,
   ambientLightIntensity = Math.PI,
@@ -48,7 +51,7 @@ export const GraphView: React.FC<GraphViewProps> = ({
 }) => {
   return (
     <div className={`relative ${className}`} style={styles}>
-      <Canvas flat camera={canvasCameraControl} key="graph-canvas">
+      <Canvas flat camera={canvasCameraControl} key={canvasKey}>
         {enableTrackball && <TrackballControls />}
         <ambientLight color={ambientLightColor} intensity={ambientLightIntensity} />
         <directionalLight intensity={directionalLightIntensity} />
