@@ -1,0 +1,32 @@
+import { defineConfig } from 'vite'
+import { resolve } from 'path'
+import react from '@vitejs/plugin-react'
+import dts from 'vite-plugin-dts'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    dts({
+      tsconfigPath: './tsconfig.app.json',
+    })
+  ],
+  build: {
+    lib: {
+      entry: resolve(__dirname, 'src/lib/main.ts'),
+      name: 'asimov-graph-module',
+      fileName: "asimov-graph-module",
+      formats: ['es'],
+    },
+    rollupOptions: {
+      external: ['react', 'react/jsx-runtime', 'react-dom'],
+      output: {
+        globals: {
+          react: 'React',
+          'react/jsx-runtime': 'react/jsx-runtime',
+          'react-dom': 'ReactDOM',
+        },
+      },
+    },
+  },
+})
