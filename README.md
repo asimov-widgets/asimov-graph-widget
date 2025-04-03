@@ -1,13 +1,13 @@
-# ASIMOV GraphView Component
+# ASIMOV GraphView Widget
 
-The **GraphView** component is a React component for rendering 3D force-directed graphs using [react-three-fiber](https://github.com/pmndrs/react-three-fiber). It supports optional trackball controls, customized lighting, and camera settings. **Note:** This component is not published on npm yet. It is available via GitHub, so you'll need to install the repository directly.
+The **GraphView** widget is a React component for rendering 3D force-directed graphs using [react-three-fiber](https://github.com/pmndrs/react-three-fiber). It supports optional trackball controls, customized lighting, and camera settings. **Note:** This component is not published on npm yet. It is available via GitHub, so you'll need to install the repository directly.
 
 ## Installation
 
 To install via GitHub, run:
 
 ```bash
-npm install git+https://github.com/asimov-protocol/asimov-graph-module.git
+npm install git+https://github.com/asimov-protocol/asimov-graph-widget.git
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ Below is a minimal example showing how to import and use the GraphView component
 
 ```tsx
 import React from 'react'
-import { GraphView } from 'asimov-graph-module'
+import { GraphView } from 'asimov-graph-widget'
 
 const graphData = {
   nodes: [
