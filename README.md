@@ -60,5 +60,4 @@ export default App
 
 ## Preview
 
-![Запис екрана 2025-04-03 о 20 00 38](https://github.com/user-attachments/assets/06030b67-2d18-4882-9bf2-fdb5cea5693c)
-
+![Запис екрана 2025-04-03 о 20 00 38 (1)](https://github.com/user-attachments/assets/0437f653-bc48-4f15-ab6d-f9a03e75b800)
