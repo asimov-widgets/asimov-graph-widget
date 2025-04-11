@@ -1,5 +1,7 @@
 # ASIMOV GraphView Widget
 
+[![CI](https://github.com/asimov-widgets/asimov-graph-widget/actions/workflows/ci.yml/badge.svg)](https://github.com/asimov-widgets/asimov-graph-widget/actions/workflows/ci.yml)
+
 The **GraphView** widget is a React component for rendering 3D force-directed graphs using [react-three-fiber](https://github.com/pmndrs/react-three-fiber). It supports optional trackball controls, customized lighting, and camera settings. **Note:** This component is not published on npm yet. It is available via GitHub, so you'll need to install the repository directly.
 
 > **Note:** This package isn’t published to npm. You can install it directly from GitHub.

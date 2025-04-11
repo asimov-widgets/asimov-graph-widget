@@ -8,6 +8,6 @@ on:
     types: [opened, synchronize, reopened]
 jobs:
   project-build-test:
-    uses: asimov-widgets/temp-ci/.github/workflows/npm-ci.yml@v1.0
+    uses: asimov-widgets/.github/.github/workflows/npm-ci.yml@v1.0
     with:
       skip-tests: true
