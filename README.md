@@ -62,3 +62,16 @@ export default App
 | **ambientLightColor**        | `Color`                                | `0xcccccc`                       | The ambient light color. Can be a hex value or named color.                          |
 | **ambientLightIntensity**    | `number`                               | `Math.PI`                        | The brightness factor for the ambient light.                                         |
 | **directionalLightIntensity**| `number`                               | `0.6 * Math.PI`                  | The brightness for the directional light.                                            |
+
+
+## Local Development
+
+If you’d like to work with this repository directly, simply clone it and install its dependencies. Then, you can spin up the development server with the following commands:
+
+```bash
+git clone https://github.com/asimov-protocol/asimov-graph-widget.git
+cd asimov-graph-widget
+nvm use // optional
+npm install
+npm run dev
+```
