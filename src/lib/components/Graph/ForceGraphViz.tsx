@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback, useRef } from 'react'
 import R3fForceGraph from 'r3f-forcegraph'
+import type { GraphData, NodeObject, LinkObject, GraphMethods } from 'r3f-forcegraph'
 import { useFrame } from '@react-three/fiber'
 import {
   buildNodesById,
@@ -8,16 +9,11 @@ import {
   buildNodeThreeObject
 } from './utils'
 
-export type GraphData = {
-  nodes: any[]
-  links: any[]
-}
-
 export type ForceGraphVizProps = {
   graphData: GraphData
-  activeNode?: any
-  onClick?: (node: any) => void
-  rootId?: string
+  activeNode?: GraphData['nodes'][number]
+  onClick?: (node: GraphData['nodes'][number]) => void
+  rootId?: string | number
 }
 
 export const ForceGraphViz = ({
@@ -26,7 +22,7 @@ export const ForceGraphViz = ({
   onClick,
   rootId: propRootId
 }: ForceGraphVizProps) => {
-  const fgRef = useRef<any>(null)
+  const fgRef = useRef<GraphMethods<NodeObject, LinkObject> | undefined>(undefined)
   useFrame(() => fgRef.current?.tickFrame())
 
   const rootId = propRootId || (graphData.nodes[0]?.id ?? '')
@@ -35,7 +31,7 @@ export const ForceGraphViz = ({
   const [prunedTree, setPrunedTree] = useState(() => getPrunedTree(nodesById, rootId))
 
   const handleNodeClick = useCallback(
-    (node: any) => {
+    (node: GraphData['nodes'][number]) => {
       node.collapsed = !node.collapsed
       setPrunedTree(getPrunedTree(nodesById, rootId))
       onClick?.(node)
@@ -43,7 +39,7 @@ export const ForceGraphViz = ({
     [nodesById, rootId, onClick],
   )
 
-  const nodeThreeObject = useCallback((node: any) => {
+  const nodeThreeObject = useCallback((node: GraphData['nodes'][number]) => {
     const colorHex = getNodeColorHex(node, activeNode)
     return buildNodeThreeObject(node, colorHex, { fontsize: 40, color: '#ffffff' })
   }, [activeNode])

@@ -1,21 +1,23 @@
 import * as THREE from 'three'
+import { type GraphData } from 'r3f-forcegraph';
 
 /**
  * Builds a lookup map for graph nodes keyed by ID.
  * Initializes collapsed state for all nodes except the root, and creates an empty childLinks array.
  */
 export function buildNodesById(
-  graphData: { nodes: any[]; links: any[] },
-  rootId: string
-): Record<string, any> {
+  graphData: GraphData,
+  rootId: string | number
+): Record<string, GraphData['nodes'][number]> {
   const map = Object.fromEntries(graphData.nodes.map((n) => [n.id, n]))
   graphData.nodes.forEach((n) => {
     n.collapsed = n.id !== rootId
     n.childLinks = []
   })
   graphData.links.forEach((link) => {
-    if (map[link.source]) {
-      map[link.source].childLinks.push(link)
+    const sourceId = String(link.source)
+    if (map[sourceId]) {
+      map[sourceId].childLinks.push(link)
     }
   })
   return map
@@ -25,22 +27,28 @@ export function buildNodesById(
  * Recursively gathers visible nodes and links based on collapsed state.
  */
 export function getPrunedTree(
-  nodesById: Record<string, any>,
-  rootId: string
-): { nodes: any[]; links: any[] } {
-  const visibleNodes: any[] = [];
-  const visibleLinks: any[] = [];
+  nodesById: Record<string, GraphData['nodes'][number]>,
+  rootId: string | number
+): GraphData {
+  const visibleNodes: GraphData['nodes'][number][] = [];
+  const visibleLinks: GraphData['links'][number][] = [];
 
   (function traverseTree(node = nodesById[rootId]) {
     if (!node) return
-    visibleNodes.push(node)
+    visibleNodes.push(node);
     if (node.collapsed) return
-    visibleLinks.push(...node.childLinks)
+    visibleLinks.push(...node.childLinks);
     node.childLinks
-      .map((l: any) =>
-        typeof l.target === 'object' ? l.target : nodesById[l.target],
-      )
-      .forEach(traverseTree)
+        .map((l: GraphData['links'][number]) => {
+          if (typeof l.target === 'object') {
+            return l.target;
+          } else if (l.target !== undefined) {
+            return nodesById[l.target];
+          }
+          return undefined;
+        })
+        .filter(Boolean)
+        .forEach(traverseTree)
   })()
 
   return { nodes: visibleNodes, links: visibleLinks }
@@ -49,7 +57,7 @@ export function getPrunedTree(
 /**
  * Returns a node color as a hex depending on whether it’s active, collapsed, or has children.
  */
-export function getNodeColorHex(node: any, activeNode?: any): number {
+export function getNodeColorHex(node: GraphData['nodes'][number], activeNode?: GraphData['nodes'][number]): number {
   if (activeNode && node.id === activeNode.id) return 0x9ae600
   if (!node.childLinks?.length) return 0x555555
   return node.collapsed ? 0xf37021 : 0xb5bed1
@@ -107,7 +115,7 @@ export function createTextSprite(
  * Builds a Three.js Group containing a colored sphere and optional label sprite for the node.
  */
 export function buildNodeThreeObject(
-  node: any,
+  node: GraphData['nodes'][number],
   colorHex: number,
   labelOpts: { fontsize?: number; color?: string; radius?: number } = {},
 ): THREE.Group {

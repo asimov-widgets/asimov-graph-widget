@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react'
+import { type GraphData } from 'r3f-forcegraph'
 import { Canvas, type CameraProps, type Color } from '@react-three/fiber'
 import { TrackballControls } from '@react-three/drei'
 import { ForceGraphViz } from './ForceGraphViz'
@@ -19,9 +20,9 @@ import { ForceGraphViz } from './ForceGraphViz'
  * @property directionalLightIntensity The brightness for the directional light in the scene.
  */
 export interface GraphViewProps {
-  data: { nodes: any[]; links: any[] }
-  onNodeClick?: (node: any) => void
-  activeNode?: any
+  data: GraphData
+  onNodeClick?: (node: GraphData['nodes'][number]) => void
+  activeNode?: GraphData['nodes'][number]
   className?: string
   styles?: React.CSSProperties
   canvasCameraControl?: CameraProps
