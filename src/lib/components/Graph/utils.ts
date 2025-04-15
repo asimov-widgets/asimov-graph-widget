@@ -55,12 +55,40 @@ export function getPrunedTree(
 }
 
 /**
- * Returns a node color as a hex depending on whether it’s active, collapsed, or has children.
+ * Returns a node color as a **CSS** hex string depending on whether it’s active,
+ * collapsed, has children, or if the graph is configured as collapsible. You can
+ * also override any default colors by providing a colorOptions object.
  */
-export function getNodeColorHex(node: GraphData['nodes'][number], activeNode?: GraphData['nodes'][number]): number {
-  if (activeNode && node.id === activeNode.id) return 0x9ae600
-  if (!node.childLinks?.length) return 0x555555
-  return node.collapsed ? 0xf37021 : 0xb5bed1
+export function getNodeColorHex(
+  node: GraphData['nodes'][number],
+  activeNode?: GraphData['nodes'][number],
+  collapsible: boolean = true,
+  colorOptions?: Partial<{
+    activeColor: string
+    leafColor: string
+    collapsedColor: string
+    expandedColor: string
+    noCollapseColor: string
+  }>
+): string {
+  const {
+    activeColor = '#9ae600',
+    leafColor = '#555555',
+    collapsedColor = '#f37021',
+    expandedColor = '#b5bed1',
+    noCollapseColor = '#a2d5ff',
+  } = colorOptions || {}
+
+  if (activeNode && node.id === activeNode.id) {
+    return activeColor
+  }
+  if (!node.childLinks?.length) {
+    return leafColor
+  }
+  if (!collapsible) {
+    return noCollapseColor
+  }
+  return node.collapsed ? collapsedColor : expandedColor
 }
 
 /**
@@ -116,7 +144,7 @@ export function createTextSprite(
  */
 export function buildNodeThreeObject(
   node: GraphData['nodes'][number],
-  colorHex: number,
+  colorHex: number | string,
   labelOpts: { fontsize?: number; color?: string; radius?: number } = {},
 ): THREE.Group {
   const { fontsize = 40, color = '#ffffff', radius = 2.5 } = labelOpts
