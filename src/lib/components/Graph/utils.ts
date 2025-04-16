@@ -1,14 +1,14 @@
 import * as THREE from 'three'
-import type { GraphData } from 'react-force-graph-2d';
+import type { GraphVizProps } from './types';
 
 /**
  * Builds a lookup map for graph nodes keyed by ID.
  * Initializes collapsed state for all nodes except the root, and creates an empty childLinks array.
  */
 export function buildNodesById(
-  graphData: GraphData,
+  graphData: GraphVizProps['graphData'],
   rootId: string | number
-): Record<string, GraphData['nodes'][number]> {
+): Record<string, GraphVizProps['graphData']['nodes'][number]> {
   const map = Object.fromEntries(graphData.nodes.map((n) => [n.id, n]))
   graphData.nodes.forEach((n) => {
     n.collapsed = n.id !== rootId
@@ -27,11 +27,11 @@ export function buildNodesById(
  * Recursively gathers visible nodes and links based on collapsed state.
  */
 export function getPrunedTree(
-  nodesById: Record<string, GraphData['nodes'][number]>,
+  nodesById: Record<string, GraphVizProps['graphData']['nodes'][number]>,
   rootId: string | number
-): GraphData {
-  const visibleNodes: GraphData['nodes'][number][] = [];
-  const visibleLinks: GraphData['links'][number][] = [];
+): GraphVizProps['graphData'] {
+  const visibleNodes: GraphVizProps['graphData']['nodes'][number][] = [];
+  const visibleLinks: GraphVizProps['graphData']['links'][number][] = [];
 
   (function traverseTree(node = nodesById[rootId]) {
     if (!node) return
@@ -39,7 +39,7 @@ export function getPrunedTree(
     if (node.collapsed) return
     visibleLinks.push(...node.childLinks);
     node.childLinks
-        .map((l: GraphData['links'][number]) => {
+        .map((l: GraphVizProps['graphData']['links'][number]) => {
           if (typeof l.target === 'object') {
             return l.target;
           } else if (l.target !== undefined) {
@@ -60,8 +60,8 @@ export function getPrunedTree(
  * also override any default colors by providing a colorOptions object.
  */
 export function getNodeColorHex(
-  node: GraphData['nodes'][number],
-  activeNode?: GraphData['nodes'][number],
+  node: GraphVizProps['graphData']['nodes'][number],
+  activeNode?: GraphVizProps['graphData']['nodes'][number],
   collapsible: boolean = true,
   colorOptions?: Partial<{
     activeColor: string
@@ -143,7 +143,7 @@ export function createTextSprite(
  * Builds a Three.js Group containing a colored sphere and optional label sprite for the node.
  */
 export function buildNodeThreeObject(
-  node: GraphData['nodes'][number],
+  node: GraphVizProps['graphData']['nodes'][number],
   colorHex: number | string,
   labelOpts: { fontsize?: number; color?: string; radius?: number } = {},
 ): THREE.Group {
@@ -170,7 +170,7 @@ export function buildNodeThreeObject(
  * @param globalScale The current global scale factor for the canvas
  */
 export function drawNodeWithLabel2D(
-  node: GraphData['nodes'][number],
+  node: GraphVizProps['graphData']['nodes'][number],
   ctx: CanvasRenderingContext2D,
   globalScale: number,
   colorHex: string

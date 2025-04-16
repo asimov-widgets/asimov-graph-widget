@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback } from 'react'
-import ForceGraph2D from 'react-force-graph-2d'
-import ForceGraph3D from 'react-force-graph-3d'
+import ForceGraph2D, { type ForceGraphProps as Graph2dProps } from 'react-force-graph-2d'
+import ForceGraph3D, { type ForceGraphProps as Graph3dProps } from 'react-force-graph-3d'
 import {
   buildNodesById,
   getPrunedTree,
@@ -20,7 +20,8 @@ export const GraphViz = ({
   activeNode,
   rootId: propRootId,
   collapsible = true,
-  numDimensions = 3
+  numDimensions = 3,
+  graphProps = {},
 }: GraphVizProps) => {
   const rootId = propRootId || (graphData.nodes[0]?.id ?? '')
 
@@ -70,12 +71,15 @@ export const GraphViz = ({
       onNodeClick={handleNodeClick}
       nodeCanvasObject={nodeCanvasObject}
       linkColor={() => '#f6f6f6'}
+      {...graphProps as Graph2dProps}
     />
   ) : (
     <ForceGraph3D
       graphData={prunedData}
       onNodeClick={handleNodeClick}
       nodeThreeObject={nodeThreeObject3D}
+      backgroundColor='#05122e'
+      {...graphProps as Graph3dProps}
     />
   )
 }
