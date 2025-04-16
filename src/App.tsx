@@ -6,6 +6,7 @@ const App = () => {
     <GraphView
       data={graphData}
       className='graph-widget'
+      numDimensions={2}
     />
   )
 }
