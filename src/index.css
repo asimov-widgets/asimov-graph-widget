@@ -1,0 +1,18 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+:root {
+  height: 100vh;
+  background-color: #05122e;
+}
+
+
+#root,
+.graph-widget {
+  height: 100%;
+}
