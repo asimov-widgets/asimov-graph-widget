@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { type GraphData } from 'r3f-forcegraph';
+import type { GraphData } from 'react-force-graph-2d';
 
 /**
  * Builds a lookup map for graph nodes keyed by ID.
@@ -161,4 +161,32 @@ export function buildNodeThreeObject(
     group.add(labelSprite)
   }
   return group
+}
+
+/**
+ * Draws a node with a circle and a label on a 2D canvas context.
+ * @param node The node object from react-force-graph
+ * @param ctx The 2D rendering context
+ * @param globalScale The current global scale factor for the canvas
+ */
+export function drawNodeWithLabel2D(
+  node: GraphData['nodes'][number],
+  ctx: CanvasRenderingContext2D,
+  globalScale: number,
+  colorHex: string
+): void {
+  // Draw a circle
+  const radius = 6
+  ctx.beginPath()
+  ctx.arc(node.x || 0, node.y || 0, radius, 0, 2 * Math.PI, false)
+  ctx.fillStyle = colorHex
+  ctx.fill()
+
+  // Draw text label
+  const fontSize = 12 / globalScale
+  ctx.font = `${fontSize}px Sans-Serif`
+  ctx.fillStyle = '#ffffff'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(`${node.id}`, node.x || 0, (node.y || 0) - radius * 1.5)
 }

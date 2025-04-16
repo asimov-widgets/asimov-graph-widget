@@ -1,37 +1,30 @@
-import { useState, useMemo, useCallback, useRef } from 'react'
-import R3fForceGraph from 'r3f-forcegraph'
-import type { GraphData, NodeObject, LinkObject, GraphMethods, GraphProps } from 'r3f-forcegraph'
-import { useFrame } from '@react-three/fiber'
+import { useState, useMemo, useCallback } from 'react'
+import ForceGraph2D from 'react-force-graph-2d'
+import ForceGraph3D from 'react-force-graph-3d'
 import {
   buildNodesById,
   getPrunedTree,
   getNodeColorHex,
-  buildNodeThreeObject
+  buildNodeThreeObject,
+  drawNodeWithLabel2D
 } from './utils'
+import type { GraphVizProps } from './types';
 
-export type GraphVizProps = {
-  graphData: GraphData
-  activeNode?: GraphData['nodes'][number]
-  onClick?: (node: GraphData['nodes'][number]) => void
-  rootId?: string | number
-  collapsible?: boolean
-  graphProps?: GraphProps
-}
-
+/**
+ * Renders either a 2D or 3D force graph from react-force-graph
+ * with collapsible logic, active node coloring, and optional custom 3D objects.
+ */
 export const GraphViz = ({
   graphData,
-  activeNode,
   onClick,
+  activeNode,
   rootId: propRootId,
   collapsible = true,
-  graphProps
+  numDimensions = 3
 }: GraphVizProps) => {
-  const fgRef = useRef<GraphMethods<NodeObject, LinkObject> | undefined>(undefined)
-  useFrame(() => fgRef.current?.tickFrame())
-
   const rootId = propRootId || (graphData.nodes[0]?.id ?? '')
 
-    const nodesById = useMemo(() => {
+  const nodesById = useMemo(() => {
     const map = buildNodesById(graphData, rootId)
     if (!collapsible) {
       Object.values(map).forEach((node) => {
@@ -41,37 +34,48 @@ export const GraphViz = ({
     return map
   }, [graphData, rootId, collapsible])
 
-  const [prunedTree, setPrunedTree] = useState(() => getPrunedTree(nodesById, rootId))
+  const [prunedData, setPrunedData] = useState(() =>
+    getPrunedTree(nodesById, rootId)
+  )
 
-    const handleNodeClick = useCallback(
-    (node: GraphData['nodes'][number]) => {
-      if (collapsible) {
+  const handleNodeClick = useCallback(
+    (node: GraphVizProps['graphData']['nodes'][number]) => {
+      if (collapsible && node) {
         node.collapsed = !node.collapsed
-        setPrunedTree(getPrunedTree(nodesById, rootId))
+        setPrunedData(getPrunedTree(nodesById, rootId))
       }
       onClick?.(node)
     },
-    [collapsible, nodesById, rootId, onClick],
+    [collapsible, onClick, nodesById, rootId]
   )
 
-    const nodeThreeObject = useCallback((node: GraphData['nodes'][number]) => {
-    const colorHex = getNodeColorHex(node, activeNode, collapsible)
-    return buildNodeThreeObject(node, colorHex, { fontsize: 40, color: '#ffffff' })
-  }, [activeNode, collapsible])
+  const nodeCanvasObject = useCallback(
+    (node: GraphVizProps['graphData']['nodes'][number], ctx: CanvasRenderingContext2D, globalScale: number) => {
+      const colorHex = getNodeColorHex(node, activeNode, collapsible)
+      drawNodeWithLabel2D(node, ctx, globalScale, colorHex)
+    }, [activeNode, collapsible])
 
-  return (
-    <R3fForceGraph
-      ref={fgRef}
-      graphData={prunedTree}
+  const nodeThreeObject3D = useCallback(
+    (node: GraphVizProps['graphData']['nodes'][number]) => {
+      const colorHex = getNodeColorHex(node, activeNode, collapsible)
+      return buildNodeThreeObject(node, colorHex, { fontsize: 40, color: '#ffffff' })
+    },
+    [activeNode, collapsible]
+  )
+
+  // Conditionally render the 2D or 3D force graph
+  return numDimensions === 2 ? (
+    <ForceGraph2D
+      graphData={prunedData}
       onNodeClick={handleNodeClick}
-      nodeThreeObject={nodeThreeObject}
-      {...graphProps}
-      // linkDirectionalParticles={2}
-      // linkDirectionalParticleWidth={0.8}
-      // linkDirectionalParticleSpeed={0.005}
-      // linkDirectionalArrowLength={3.5}
-      // linkDirectionalArrowRelPos={1}
-      // linkCurvature={0.25}
+      nodeCanvasObject={nodeCanvasObject}
+      linkColor={() => '#f6f6f6'}
+    />
+  ) : (
+    <ForceGraph3D
+      graphData={prunedData}
+      onNodeClick={handleNodeClick}
+      nodeThreeObject={nodeThreeObject3D}
     />
   )
 }
