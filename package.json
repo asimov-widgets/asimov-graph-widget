@@ -1,13 +1,13 @@
 {
-  "name": "asimov-graph-module",
+  "name": "asimov-graph-widget",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "files": [
     "dist"
   ],
-  "main": "./dist/asimov-graph-module.js",
-  "module": "./dist/asimov-graph-module.js",
+  "main": "./dist/asimov-graph-widget.js",
+  "module": "./dist/asimov-graph-widget.js",
   "types": "./dist/main.d.ts",
   "scripts": {
     "dev": "vite",
