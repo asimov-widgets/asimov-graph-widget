@@ -76,7 +76,7 @@ If you’d like to work with this repository directly, simply clone it and insta
 ```bash
 git clone https://github.com/asimov-protocol/asimov-graph-widget.git
 cd asimov-graph-widget
-nvm use // optional
+nvm use # optional
 npm install
 npm run dev
 ```
