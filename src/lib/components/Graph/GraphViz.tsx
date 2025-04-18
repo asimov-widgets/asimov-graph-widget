@@ -65,7 +65,7 @@ export const GraphViz = ({
     [activeNode, collapsible]
   )
 
-  const getGrapgVariantProps = useCallback(() => {
+  const getGraphVariantProps = useCallback(() => {
     switch (variant) {
       case 'curved':
         return {
@@ -95,7 +95,7 @@ export const GraphViz = ({
         return {}
     }
   }, [variant])
-  const graphVariantProps = useMemo(() => getGrapgVariantProps(), [getGrapgVariantProps])
+  const graphVariantProps = useMemo(() => getGraphVariantProps(), [getGraphVariantProps])
 
   // Conditionally render the 2D or 3D force graph
   return numDimensions === 2 ? (
