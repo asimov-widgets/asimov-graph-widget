@@ -1,4 +1,4 @@
-import { GraphView } from './lib/components/Graph';
+import { GraphView } from '../src/lib/Graph';
 import graphData from '../graphData.json';
 
 const App = () => {
@@ -6,7 +6,6 @@ const App = () => {
     <GraphView
       data={graphData}
       className='graph-widget'
-      variant='arrow'
     />
   )
 }
