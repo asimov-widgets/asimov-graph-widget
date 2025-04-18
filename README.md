@@ -59,15 +59,18 @@ By default, this renders a 3D graph. To make it 2D, pass `numDimensions={2}`:
 
 ## Props Table
 
-| Prop             | Type                                   | Default   | Description                                                                                   |
-| ---------------- | -------------------------------------- | --------- | --------------------------------------------------------------------------------------------- |
-| **data**         | [GraphData](https://github.com/vasturiano/react-force-graph/blob/master/src/packages/react-force-graph-2d/index.d.ts#L4)         | **Required** | Graph data containing nodes and links.                                                      |
-| **onNodeClick**  | `(node: GraphData) => void`                  | `undefined`| Callback when a node is clicked; receives the node data as an argument.                       |
-| **activeNode**   | `GraphData`                                  | `undefined`| A reference to the currently active node (used to highlight or track a node).                 |
-| **className**    | `string`                               | `''`      | Additional CSS classes to apply to the outer container.                                     |
-| **styles**       | [React.CSSProperties](http://_vscodecontentref_/0)                  | `undefined`| Inline styles to apply to the outer container.                                              |
-| **collapsible**  | `boolean`                              | `true`    | Determines whether nodes can be collapsed (i.e., hide or show their child nodes).             |
-| **numDimensions**| `2 \| 3`                               | `3`       | Sets the rendering mode: `2` for 2D (canvas-based), `3` for 3D (WebGL-based).                  |
+| Prop             | Type                                                            | Default       | Description                                                                                   |
+| ---------------- | --------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------- |
+| **data**         | [GraphData](https://github.com/vasturiano/react-force-graph/blob/master/src/packages/react-force-graph-2d/index.d.ts#L4) | **Required**  | Graph data containing nodes and links.                                                        |
+| **onNodeClick**  | `(node: GraphData['nodes'][number]) => void`                    | `undefined`   | Callback when a node is clicked; receives the clicked node.                                   |
+| **activeNode**   | `GraphData['nodes'][number]`                                    | `undefined`   | Node to visually highlight or focus in the graph.                                            |
+| **rootId**       | `string \| number`                                              | `undefined`   | ID of the node used as the root for collapsible/expandable tree logic.                       |
+| **className**    | `string`                                                        | `''`          | Additional CSS classes to apply to the container.                                             |
+| **styles**       | [`React.CSSProperties`](https://reactjs.org/docs/introducing-jsx.html#styling) | `undefined` | Inline styles to apply to the container.                                                     |
+| **collapsible**  | `boolean`                                                       | `true`        | Determines whether nodes can be collapsed or expanded.                                       |
+| **numDimensions**| `2 \| 3`                                                        | `3`           | Renders a 2D canvas graph (`2`) or a 3D WebGL graph (`3`).                                   |
+| **graphProps**   | `Graph2dProps \| Graph3dProps`                                 | `undefined`   | Additional props forwarded to the underlying `react-force-graph-2d` or `react-force-graph-3d`.|
+| **variant**      | `'default' \| 'curved' \| 'animated' \| 'animated-curved' \| 'arrow'` | `'default'`  | Visual style variant affecting link shapes and node animations.                               |
 
 ## Local Development
 
