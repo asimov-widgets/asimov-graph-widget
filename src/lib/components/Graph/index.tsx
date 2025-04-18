@@ -14,18 +14,20 @@ export const GraphView: React.FC<GraphViewProps> = ({
   styles,
   collapsible,
   numDimensions = 3,
-  graphProps
+  graphProps,
+  variant
 }) => {
   return (
     <div className={`relative ${className}`} style={styles}>
       <Suspense fallback={null}>
         <GraphViz
-          graphData={data}
-          onClick={onNodeClick}
+          data={data}
+          onNodeClick={onNodeClick}
           activeNode={activeNode}
           collapsible={collapsible}
           numDimensions={numDimensions}
           graphProps={graphProps}
+          variant={variant}
         />
       </Suspense>
     </div>
