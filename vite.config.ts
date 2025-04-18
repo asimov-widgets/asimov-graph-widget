@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     dts({
       tsconfigPath: './tsconfig.app.json',
-      exclude: ['src/App.tsx', 'src/main.tsx', 'src/index.css'],
+      exclude: ['examples'],
     })
   ],
   build: {
