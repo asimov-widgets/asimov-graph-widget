@@ -37,7 +37,7 @@ export const GraphViz = ({
   }, [data, rootId, collapsible])
 
   const [prunedData, setPrunedData] = useState(() =>
-    getPrunedTree(nodesById, rootId)
+    collapsible ? getPrunedTree(nodesById, rootId) : data
   )
 
   const handleNodeClick = useCallback(
