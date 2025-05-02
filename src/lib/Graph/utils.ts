@@ -166,7 +166,7 @@ export function getNodeLabelText(
   const fallback = options?.fallback || '';
 
   for (const prop of propertiesToCheck) {
-    if (node[prop] !== undefined && node[prop] !== null) {
+    if (Object.prototype.hasOwnProperty.call(node, prop) && node[prop] !== undefined && node[prop] !== null) {
       return String(node[prop]);
     }
   }
