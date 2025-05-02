@@ -15,8 +15,8 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/lib/main.ts'),
-      name: 'asimov-graph-module',
-      fileName: "asimov-graph-module",
+      name: 'asimov-graph-widget',
+      fileName: "asimov-graph-widget",
       formats: ['es'],
     },
     rollupOptions: {
