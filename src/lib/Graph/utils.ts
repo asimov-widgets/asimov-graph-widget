@@ -159,6 +159,9 @@ export function getNodeLabelText(
     return options.formatter(node);
   }
 
+  // List of property names to check in priority order for generating the node label text.
+  // Expected values: an array of strings representing property names. Defaults to common label-related properties.
+  // The order of properties in this list determines their priority.
   const propertiesToCheck = options?.properties || ['label', 'name', 'title', 'text', 'description', 'id'];
   const fallback = options?.fallback || '';
 
