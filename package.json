@@ -17,8 +17,6 @@
     "test": "vitest run --silent"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "react-force-graph-2d": "^1.27.1",
     "react-force-graph-3d": "^1.26.1"
   },

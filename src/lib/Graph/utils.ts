@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { GraphViewProps } from './types';
+import type { GraphViewProps, NodeLabelOptions } from './types';
 
 /**
  * Builds a lookup map for graph nodes keyed by ID.
@@ -140,14 +140,49 @@ export function createTextSprite(
 }
 
 /**
+ * Determines the best text to display for a node based on available properties.
+ * Checks common label property names in priority order.
+ *
+ * @param node The node object
+ * @param options Configuration options
+ * @returns The text to display for the node
+ */
+export function getNodeLabelText(
+  node: GraphViewProps['data']['nodes'][number],
+  options?: {
+    properties?: string[];  // Properties to check in priority order
+    fallback?: string;      // Text to use if no properties are found
+    formatter?: (node: GraphViewProps['data']['nodes'][number]) => string; // Custom formatter function
+  }
+): string {
+  if (options?.formatter) {
+    return options.formatter(node);
+  }
+
+  // List of property names to check in priority order for generating the node label text.
+  // Expected values: an array of strings representing property names. Defaults to common label-related properties.
+  // The order of properties in this list determines their priority.
+  const propertiesToCheck = options?.properties || ['label', 'name', 'title', 'text', 'description', 'id'];
+  const fallback = options?.fallback || '';
+
+  for (const prop of propertiesToCheck) {
+    if (Object.prototype.hasOwnProperty.call(node, prop) && node[prop] !== undefined && node[prop] !== null) {
+      return String(node[prop]);
+    }
+  }
+
+  return fallback;
+}
+
+/**
  * Builds a Three.js Group containing a colored sphere and optional label sprite for the node.
  */
 export function buildNodeThreeObject(
   node: GraphViewProps['data']['nodes'][number],
   colorHex: number | string,
-  labelOpts: { fontsize?: number; color?: string; radius?: number } = {},
+  labelOpts: NodeLabelOptions = { fontsize: 40, color: '#ffffff', radius: 2.5 },
 ): THREE.Group {
-  const { fontsize = 40, color = '#ffffff', radius = 2.5 } = labelOpts
+  const { fontsize = 40, color = '#ffffff', radius = 2.5, labelProperties } = labelOpts
   const group = new THREE.Group()
 
   const geometry = new THREE.SphereGeometry(radius, 16, 16)
@@ -155,7 +190,8 @@ export function buildNodeThreeObject(
   const sphere = new THREE.Mesh(geometry, material)
   group.add(sphere)
 
-  const labelSprite = createTextSprite(`${node.id}`, { fontsize, color })
+  const labelText = getNodeLabelText(node, { properties: labelProperties });
+  const labelSprite = createTextSprite(labelText, { fontsize, color })
   if (labelSprite) {
     labelSprite.position.set(0, -radius * 2.2, 0)
     group.add(labelSprite)
@@ -173,7 +209,8 @@ export function drawNodeWithLabel2D(
   node: GraphViewProps['data']['nodes'][number],
   ctx: CanvasRenderingContext2D,
   globalScale: number,
-  colorHex: string
+  colorHex: string,
+  labelProperties?: string[]
 ): void {
   // Draw a circle
   const radius = 6
@@ -183,10 +220,11 @@ export function drawNodeWithLabel2D(
   ctx.fill()
 
   // Draw text label
+  const labelText = getNodeLabelText(node, { properties: labelProperties });
   const fontSize = 12 / globalScale
   ctx.font = `${fontSize}px Sans-Serif`
   ctx.fillStyle = '#ffffff'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText(`${node.id}`, node.x || 0, (node.y || 0) - radius * 1.5)
+  ctx.fillText(labelText, node.x || 0, (node.y || 0) - radius * 1.5)
 }

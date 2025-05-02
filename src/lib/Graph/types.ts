@@ -27,4 +27,12 @@ export interface GraphViewProps {
   numDimensions?: 2 | 3
   graphProps?: Graph2dProps | Graph3dProps
   variant?: GraphVariant
+  nodeLabelOptions?: NodeLabelOptions
+}
+
+export type NodeLabelOptions = {
+  fontsize?: number;
+  color?: string;
+  radius?: number;
+  labelProperties?: string[];
 }
