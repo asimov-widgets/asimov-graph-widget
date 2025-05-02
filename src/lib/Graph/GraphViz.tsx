@@ -22,7 +22,8 @@ export const GraphViz = ({
   collapsible = true,
   numDimensions = 3,
   graphProps,
-  variant = 'default'
+  variant = 'default',
+  nodeLabelOptions
 }: GraphViewProps) => {
   const rootId = propRootId || (data.nodes[0]?.id ?? '')
 
@@ -60,9 +61,9 @@ export const GraphViz = ({
   const nodeThreeObject3D = useCallback(
     (node: GraphViewProps['data']['nodes'][number]) => {
       const colorHex = getNodeColorHex(node, activeNode, collapsible)
-      return buildNodeThreeObject(node, colorHex, { fontsize: 40, color: '#ffffff' })
+      return buildNodeThreeObject(node, colorHex, nodeLabelOptions)
     },
-    [activeNode, collapsible]
+    [activeNode, collapsible, nodeLabelOptions]
   )
 
   const getGraphVariantProps = useCallback(() => {

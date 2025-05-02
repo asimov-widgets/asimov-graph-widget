@@ -15,7 +15,8 @@ export const GraphView: React.FC<GraphViewProps> = ({
   collapsible,
   numDimensions = 3,
   graphProps,
-  variant
+  variant,
+  nodeLabelOptions
 }) => {
   return (
     <div className={`relative ${className}`} style={styles}>
@@ -28,6 +29,7 @@ export const GraphView: React.FC<GraphViewProps> = ({
           numDimensions={numDimensions}
           graphProps={graphProps}
           variant={variant}
+          nodeLabelOptions={nodeLabelOptions}
         />
       </Suspense>
     </div>
